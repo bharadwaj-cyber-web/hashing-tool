@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digest – hash text and files</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Digest</h1>
+    <p>Hash text and files right in your browser. Nothing is uploaded.</p>
+  </header>
+
+  <main>
+    <section class="input" aria-label="Input">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-text" aria-selected="true" aria-controls="pane-text">Text</button>
+        <button role="tab" id="tab-file" aria-selected="false" aria-controls="pane-file">Files</button>
+      </div>
+
+      <div id="pane-text" role="tabpanel" aria-labelledby="tab-text">
+        <textarea id="text" rows="5" spellcheck="false" placeholder="Type or paste text to hash"></textarea>
+      </div>
+
+      <div id="pane-file" role="tabpanel" aria-labelledby="tab-file" hidden>
+        <label class="drop" id="drop">
+          <input type="file" id="file" multiple>
+          <span class="drop-title">Drop files here</span>
+          <span class="drop-sub">or click to choose files</span>
+        </label>
+      </div>
+
+      <div class="options">
+        <label class="field">
+          <span>HMAC key (optional)</span>
+          <input type="text" id="key" autocomplete="off" spellcheck="false" placeholder="Leave empty for a plain hash">
+        </label>
+        <label class="field">
+          <span>Check against a known hash</span>
+          <input type="text" id="expected" autocomplete="off" spellcheck="false" placeholder="Paste the expected hash">
+        </label>
+        <label class="check"><input type="checkbox" id="upper"> Uppercase output</label>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="results" aria-label="Results"></section>
+
+    <section class="input" aria-label="Wordlist lookup">
+      <h2 class="section-title">Check a hash against a wordlist</h2>
+      <p class="hint">Upload a word list (one entry per line). Each word is hashed and compared to the hash
+        below — a match tells you the original value, but only if it's actually in the list.</p>
+
+      <div class="options">
+        <label class="field">
+          <span>Hash to look up</span>
+          <input type="text" id="crackHash" autocomplete="off" spellcheck="false" placeholder="Paste the hash you want to reverse">
+        </label>
+        <label class="field">
+          <span>Algorithm</span>
+          <select id="crackAlgo">
+            <option value="ALL">Try all algorithms</option>
+            <option value="MD5">MD5</option>
+            <option value="SHA-1">SHA-1</option>
+            <option value="SHA-256">SHA-256</option>
+            <option value="SHA-384">SHA-384</option>
+            <option value="SHA-512">SHA-512</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="drop" id="wordlistDrop">
+        <input type="file" id="wordlistFile" accept=".txt,.dic,text/plain">
+        <span class="drop-title">Drop a wordlist file here</span>
+        <span class="drop-sub">.txt, one word per line, or click to choose</span>
+      </label>
+
+      <div class="crack-controls">
+        <button type="button" id="crackStart" class="primary" disabled>Start</button>
+        <button type="button" id="crackStop" hidden>Stop</button>
+        <span id="crackCount" class="hint"></span>
+      </div>
+      <p id="crackStatus" class="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    MD5 and SHA-1 are fine for checksums but not for security. For passwords, use a password hashing function such as bcrypt or Argon2.
+  </footer>
+
+  <script src="hashing.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
